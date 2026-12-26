@@ -45,3 +45,16 @@ This branch must remain a source-code fork only. It must not include copyrighted
 - Those devices receive an explicit conservative Mali-G57-class first-start profile: 360p / 30 FPS. This is a compatibility/default-selection improvement, not a measured performance improvement or an FPS guarantee.
 - Existing user-selected render height and frame rate remain untouched by the first-start seeding logic.
 - Runtime validation and benchmark data are still required before changing Vulkan feature defaults or claiming 25–30 FPS.
+
+
+## Upstream Mali-G57 evidence
+
+The upstream project's issue #32 reports a Galaxy A07 with MT6789 / Mali-G57 MC2. Its maintainer notes that this is among the weakest GPUs tested, and expects performance below 30 FPS even at 360p / 30. The recommended comparison is the phone's own Arm system driver versus PanVK; the maintainer also recommends leaving the two experimental Mali toggles off because prior tests did not improve FPS and relaxed/16-bit vertex outputs can visibly degrade nearby textures.
+
+For the POCO C71, therefore:
+- Start with the phone's built-in Arm Vulkan driver, not PanVK.
+- Start at 360p with the 30 FPS cap.
+- Keep experimental Mali compatibility switches off for the first baseline.
+- Compare one setting at a time only after the baseline logs are saved.
+
+This evidence makes a guaranteed 25–30 FPS especially uncertain. The T615/G57 variant and its clock limits may differ from MT6789/G57 MC2, so only on-device measurements can settle it.
