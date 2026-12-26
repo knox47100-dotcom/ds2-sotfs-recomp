@@ -79,7 +79,7 @@ final class DeviceProfile {
     private static final Pattern ADRENO = Pattern.compile("Adreno\\D*(\\d+)", Pattern.CASE_INSENSITIVE);
     private static final Pattern MALI = Pattern.compile("(?:mali|immortalis)[- ]?g[- ]?(\\d+)", Pattern.CASE_INSENSITIVE);
     private static final Pattern CORES = Pattern.compile("(\\d+)\\s*cores|\\b(?:MC|MP)(\\d+)", Pattern.CASE_INSENSITIVE);
-    private static final Pattern CHIP = Pattern.compile("(SM\\d{4}|SG\\d{4}[A-Z]?|MT\\d{4})", Pattern.CASE_INSENSITIVE);
+    private static final Pattern CHIP = Pattern.compile("(SM\\d{4}|SG\\d{4}[A-Z]?|MT\\d{4}|T615|UMS9230)", Pattern.CASE_INSENSITIVE);
 
     /** "SM8350", "MT6897", ... from a SoC model string; null when it names none. */
     static String chip(String soc) {
@@ -140,7 +140,7 @@ final class DeviceProfile {
             String[] row = chip != null ? MEDIATEK_MALI.get(chip) : null;
             if (row != null)
                 return new Profile("540".equals(row[1]) ? "mali_big" : "mali_mid", row[0] + " (" + chip + ")", row[1], "30");
-            if (chip != null && chip.startsWith("MT")) return new Profile("mali_small", "Mali (" + chip + ")", "360", "30");
+            // Unisoc T615 / UMS9230 devices such as the POCO C71 use a small Mali-G57 class GPU.\n            // Keep the conservative 360p profile even when Android hides /sys/class/misc/mali0/device/gpuinfo.\n            if ("T615".equals(chip) || "UMS9230".equals(chip))\n                return new Profile("unisoc_t615_mali_g57", "Mali-G57 (Unisoc " + chip + ")", "360", "30");\n            if (chip != null && chip.startsWith("MT")) return new Profile("mali_small", "Mali (" + chip + ")", "360", "30");
             return new Profile("mali_unknown", "Mali", "432", "30");
         }
         if ("powervr".equals(kind)) return new Profile("powervr", "PowerVR", "360", "30");
