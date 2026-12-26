@@ -37,3 +37,11 @@ Investigate whether the Android Vulkan renderer can run reliably on this Mali-G5
 ## Important constraints
 
 This branch must remain a source-code fork only. It must not include copyrighted game data, disc images, keys, or proprietary driver binaries. Keep upstream licensing and third-party notices intact.
+
+
+## Implemented in this branch
+
+- Android device profiling now recognizes Unisoc T615 and UMS9230 identifiers when the Mali GPU node is present but its sysfs model string is unreadable.
+- Those devices receive an explicit conservative Mali-G57-class first-start profile: 360p / 30 FPS. This is a compatibility/default-selection improvement, not a measured performance improvement or an FPS guarantee.
+- Existing user-selected render height and frame rate remain untouched by the first-start seeding logic.
+- Runtime validation and benchmark data are still required before changing Vulkan feature defaults or claiming 25–30 FPS.
